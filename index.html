@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Piece Lendas do Mar — Addon Minecraft Bedrock</title>
+<meta name="description" content="340 Akuma no Mi, 201 personagens, 28 ilhas gigantes, Haki, tripulação e servidor grátis no Minecraft Bedrock.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sea:#06283d;--sea2:#0a3d5c;--gold:#f5c542;--red:#d63a2f;--paper:#fdf6e3;--ink:#1c2b33}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sea);color:var(--paper);line-height:1.55}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(6,40,61,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:3px solid var(--gold)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600}
+.lang{display:flex;gap:6px}
+.lang button{background:transparent;color:var(--paper);border:1.5px solid var(--gold);border-radius:999px;padding:3px 10px;font-weight:700;cursor:pointer;font-size:.82rem}
+.lang button.on{background:var(--gold);color:var(--ink)}
+.hero{position:relative;text-align:center;padding:64px 0 46px;background:linear-gradient(180deg,rgba(6,40,61,.55),rgba(6,40,61,.92)),url(assets/print-1.jpg) center/cover}
+.hero .flag{font-size:3rem}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+h1 .gold{color:var(--gold)}
+.sub{max-width:680px;margin:16px auto 26px;font-size:clamp(1rem,2.6vw,1.2rem)}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;border:0;cursor:pointer;font-size:1rem;box-shadow:0 4px 0 #8f241b}
+.btn.alt{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b98f1e}
+.btn[disabled]{background:#5a6b74;box-shadow:0 4px 0 #39464d;cursor:not-allowed}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:-8px auto 8px;padding:26px 0 6px}
+.stat{background:var(--sea2);border:2px solid rgba(245,197,66,.5);border-radius:14px;text-align:center;padding:16px 8px}
+.stat b{display:block;font-size:1.9rem;color:var(--gold)}
+.stat span{font-size:.88rem;opacity:.92}
+section{padding:42px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:8px}
+h2 .gold{color:var(--gold)}
+.lead{opacity:.92;max-width:720px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--sea2);border-radius:14px;padding:18px;border-top:4px solid var(--gold)}
+.card .ico{font-size:1.7rem}
+.card h3{margin:6px 0 4px}
+.card p{font-size:.94rem;opacity:.94}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.gallery figure{border-radius:14px;overflow:hidden;border:2px solid rgba(245,197,66,.45)}
+.gallery img{width:100%;height:auto;display:block}
+.gallery figcaption{background:var(--sea2);padding:8px 12px;font-size:.88rem}
+.server{background:linear-gradient(135deg,#0a3d5c,#06283d);border:3px dashed var(--gold);border-radius:18px;padding:26px;text-align:center}
+.ip{font-family:ui-monospace,Consolas,monospace;background:#041a29;border-radius:10px;padding:14px;margin:14px auto;max-width:560px;word-break:break-all;font-size:1.02rem}
+.steps{counter-reset:s;display:grid;gap:12px;max-width:760px}
+.step{background:var(--sea2);border-radius:12px;padding:14px 16px 14px 58px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;background:var(--gold);color:var(--ink);font-weight:900;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.note{background:rgba(245,197,66,.13);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:16px;font-size:.94rem}
+footer{border-top:3px solid var(--gold);padding:28px 0 40px;font-size:.9rem;opacity:.95}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:999px;transition:.25s;z-index:20}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:560px){.nav nav{display:none}.hero{padding:44px 0 36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="logo">🏴‍☠️ One Piece <span>Lendas do Mar</span></div>
+<nav>
+<a href="#sistemas" data-i18n="nav1">Sistemas</a><a href="#fotos" data-i18n="nav2">Fotos</a>
+<a href="#servidor" data-i18n="nav3">Servidor</a><a href="#instalar" data-i18n="nav4">Como instalar</a>
+</nav>
+<div class="lang"><button data-lang="pt" class="on">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="flag">🏴‍☠️</div>
+<h1>One Piece<br><span class="gold">Lendas do Mar</span></h1>
+<p class="sub" data-i18n="sub">O addon de One Piece pro Minecraft Bedrock: coma uma Akuma no Mi, monte tua tripulação, navegue por 28 ilhas gigantes e vire lenda dos mares.</p>
+<div class="cta">
+<a class="btn" href="https://www.mediafire.com/file/1dmz0362m2t6gg9/OnePiece-Lendas-do-Mar-3.21.126.mcaddon/file" target="_blank" rel="noopener" data-i18n="dl">⬇ Baixar addon v3.21.126 (MediaFire)</a>
+<a class="btn alt" href="#servidor" data-i18n="play">⚓ Jogar no servidor grátis</a>
+</div>
+<p style="margin-top:14px;font-size:.92rem" data-i18n="soon">Em breve também no CurseForge e no MCPEDL</p>
+</div></div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b>340</b><span>Akuma no Mi</span></div>
+<div class="stat"><b>201</b><span data-i18n="s2">personagens</span></div>
+<div class="stat"><b>28</b><span data-i18n="s3">ilhas gigantes</span></div>
+<div class="stat"><b>227</b><span data-i18n="s4">transformações</span></div>
+<div class="stat"><b>68</b><span data-i18n="s5">golpes de estilo</span></div>
+<div class="stat"><b>12</b><span data-i18n="s6">capítulos de jornada</span></div>
+</div></div>
+
+<section id="sistemas"><div class="wrap">
+<h2 data-i18n="h2a">Um mundo <span class="gold">inteiro</span> pra explorar</h2>
+<p class="lead" data-i18n="leada">Tudo jogável no Survival, sem comando de chat, em português, inglês e espanhol seguindo o idioma do teu jogo.</p>
+<div class="grid">
+<div class="card"><div class="ico">🍎</div><h3>340 Akuma no Mi</h3><p data-i18n="c1">Todas com golpes do anime, modelo 3D animado e hitbox de caminho. Logia intangível sem Haki, Zoan com formas, usuário de fruta afunda na água.</p></div>
+<div class="card"><div class="ico">👥</div><h3 data-i18n="c2t">201 personagens</h3><p data-i18n="c2">Todos os usuários de fruta do anime, filme e filler — do Luffy ao Imu — com skin fiel, arma do anime e golpes próprios.</p></div>
+<div class="card"><div class="ico">🏝️</div><h3 data-i18n="c3t">28 ilhas gigantes</h3><p data-i18n="c3">Hachinosu, Elbaf, Zou, Wano, Whole Cake e mais: vila completa, prédio temático, porto e NPCs surgindo sozinhos ao explorar.</p></div>
+<div class="card"><div class="ico">⚓</div><h3 data-i18n="c4t">Tripulação de verdade</h3><p data-i18n="c4">Recruta piratas, dá fruta, espada, roupa e capa pra eles, escolhe a função no navio. Mas cuidado: quem morre, morre pra sempre e dropa tudo.</p></div>
+<div class="card"><div class="ico">🥋</div><h3 data-i18n="c5t">14 estilos de luta</h3><p data-i18n="c5">Rokushiki, Santoryu, Diable Jambe, Karatê Homem-Peixe, capoeira e mais — 68 golpes, mestre NPC e maestria que sobe usando.</p></div>
+<div class="card"><div class="ico">👕</div><h3 data-i18n="c6t">147 roupas + 40 capas</h3><p data-i18n="c6">Conjuntos por arco, Marinha com kanji de Justiça nas costas, capa balançando no tronco e bônus de conjunto completo.</p></div>
+<div class="card"><div class="ico">🐉</div><h3 data-i18n="c7t">Rei dos Mares</h3><p data-i18n="c7">O Senhor da Costa emerge do oceano e ataca teu barco. Mais cartaz de procurado, Poneglyphs, clima da Grand Line e Haki completo.</p></div>
+<div class="card"><div class="ico">🎛️</div><h3 data-i18n="c8t">HUD do teu jeito</h3><p data-i18n="c8">4 temas, posição, tamanho e blocos ligáveis: golpes com recarga, cartaz, tripulação viva e GPS da ilha.</p></div>
+</div></div></section>
+
+<section id="fotos"><div class="wrap">
+<h2 data-i18n="h2b">Fotos <span class="gold">reais</span> do jogo</h2>
+<p class="lead" data-i18n="leadb">Print de verdade, jogando no celular — sem render de propaganda.</p>
+<div class="gallery">
+<figure><img src="assets/print-1.jpg" alt="Gear 5 e HUD no jogo" loading="lazy"><figcaption data-i18n="f1">Gear 5, nível 200 e HUD em ação</figcaption></figure>
+<figure><img src="assets/print-2.jpg" alt="Explorando ilha de neve" loading="lazy"><figcaption data-i18n="f2">Explorando as ilhas</figcaption></figure>
+<figure><img src="assets/print-3.jpg" alt="Itens e Akuma no Mi" loading="lazy"><figcaption data-i18n="f3">Itens, espadas e Akuma no Mi na mão</figcaption></figure>
+<figure><img src="assets/print-4.jpg" alt="Personagem e status" loading="lazy"><figcaption data-i18n="f4">Status, Haki e Berries</figcaption></figure>
+<figure><img src="assets/print-5.jpg" alt="Gameplay no celular" loading="lazy"><figcaption data-i18n="f5">Gameplay no celular</figcaption></figure>
+</div></div></section>
+
+<section id="servidor"><div class="wrap">
+<div class="server">
+<h2 data-i18n="h2c">⚓ Servidor <span class="gold">grátis</span> aberto</h2>
+<p data-i18n="leadc">Entra agora e joga com a galera — o servidor acorda quando alguém entra.</p>
+<div class="ip">bedrock.mc-9f6e27.mc.mcfreehost.com<br><span data-i18n="port">Porta</span>: 17990</div>
+<div class="cta">
+<button class="btn" onclick="copyText('bedrock.mc-9f6e27.mc.mcfreehost.com')" data-i18n="copyip">📋 Copiar IP</button>
+<button class="btn alt" onclick="copyText('17990')" data-i18n="copyport">📋 Copiar porta</button>
+</div>
+</div></div></section>
+
+<section id="instalar"><div class="wrap">
+<h2 data-i18n="h2d">Como <span class="gold">instalar</span></h2>
+<p class="lead" data-i18n="leadd">Baixa agora pelo MediaFire (versão 3.21.126) e instala assim:</p>
+<div class="steps">
+<div class="step" data-i18n="i1">Baixa o arquivo .mcaddon e toca nele — o Minecraft importa sozinho.</div>
+<div class="step" data-i18n="i2">Cria um mundo novo (ou edita um existente) e ativa o pacote de comportamento e o de recursos do addon.</div>
+<div class="step" data-i18n="i3">Liga as experiências do mundo se o jogo pedir, entra e segue o tutorial do Den Den Mushi.</div>
+<div class="step" data-i18n="i4">Come tua primeira fruta, recruta tua tripulação e zarpa pras ilhas!</div>
+</div>
+<div class="note" data-i18n="note">📺 Trailer no TikTok e novidades no canal Dom gamer oficial no YouTube — links no rodapé.</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>🏴‍☠️ <b>One Piece Lendas do Mar</b> · <a href="https://www.tiktok.com/@dominic.gomes.rib/video/7725524852378979591" target="_blank" rel="noopener">Trailer no TikTok</a> · <a href="https://www.youtube.com/@domgameroficial-c3z" target="_blank" rel="noopener">YouTube: Dom gamer oficial</a></p>
+<p style="margin-top:10px" data-i18n="credits">Créditos: skins de personagens da comunidade (NovaSkin, Skindex, NameMC e packs do CurseForge, creditadas autor a autor dentro do addon em CREDITOS-SKINS.txt) e modelos próprios. Se tua arte está aqui e tu quer remoção, é só pedir.</p>
+<p style="margin-top:10px" data-i18n="fan">Projeto de fã, sem afiliação com Mojang, Microsoft, Toei Animation ou Eiichiro Oda. Minecraft é marca da Mojang/Microsoft; One Piece pertence aos seus criadores.</p>
+</div></footer>
+
+<div class="toast" id="toast">Copiado! ✅</div>
+<script>
+function copyText(t){
+  function done(){var el=document.getElementById('toast');el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
+}
+var T={
+en:{nav1:"Systems",nav2:"Screenshots",nav3:"Server",nav4:"How to install",
+sub:"The One Piece addon for Minecraft Bedrock: eat a Devil Fruit, build your crew, sail 28 giant islands and become a legend of the seas.",
+dl:"⬇ Download addon v3.21.126 (MediaFire)",play:"⚓ Play on the free server",soon:"Coming soon also to CurseForge and MCPEDL",
+s2:"characters",s3:"giant islands",s4:"transformations",s5:"fighting-style moves",s6:"journey chapters",
+h2a:'A whole <span class="gold">world</span> to explore',leada:"Fully playable in Survival, no chat commands, in Portuguese, English and Spanish following your game language.",
+c1:"All with anime moves, animated 3D models and path hitboxes. Logia intangible without Haki, Zoan forms, fruit users sink in water.",
+c2t:"201 characters",c2:"Every fruit user from the anime, movies and filler — from Luffy to Imu — with faithful skins, anime weapons and their own moves.",
+c3t:"28 giant islands",c3:"Hachinosu, Elbaf, Zou, Wano, Whole Cake and more: full village, themed building, port and NPCs spawning naturally as you explore.",
+c4t:"A real crew",c4:"Recruit pirates, give them fruit, sword, clothes and cape, pick their ship job. But careful: whoever dies, dies forever and drops everything.",
+c5t:"14 fighting styles",c5:"Rokushiki, Santoryu, Diable Jambe, Fish-Man Karate, capoeira and more — 68 moves, NPC masters and mastery that grows with use.",
+c6t:"147 outfits + 40 capes",c6:"Arc outfits, Marines with the Justice kanji on the back, capes flowing on your torso and full-set bonuses.",
+c7t:"Sea King",c7:"The Lord of the Coast rises from the ocean and attacks your ship. Plus wanted poster, Poneglyphs, Grand Line weather and full Haki.",
+c8t:"HUD your way",c8:"4 themes, position, size and toggleable blocks: moves with cooldown, poster, living crew and island GPS.",
+h2b:'Real <span class="gold">in-game</span> screenshots',leadb:"Real screenshots, playing on a phone — no promo renders.",
+f1:"Gear 5, level 200 and HUD in action",f2:"Exploring the islands",f3:"Items, swords and Devil Fruit in hand",f4:"Stats, Haki and Berries",f5:"Gameplay on phone",
+h2c:'⚓ Free <span class="gold">server</span> open',leadc:"Join now and play with everyone — the server wakes up when someone joins.",port:"Port",copyip:"📋 Copy IP",copyport:"📋 Copy port",
+h2d:'How to <span class="gold">install</span>',leadd:"Download now from MediaFire (version 3.21.126) and install like this:",
+i1:"Download the .mcaddon file and tap it — Minecraft imports it automatically.",
+i2:"Create a new world (or edit an existing one) and enable the addon's behavior and resource packs.",
+i3:"Turn on world experiments if the game asks, join and follow the Den Den Mushi tutorial.",
+i4:"Eat your first fruit, recruit your crew and set sail for the islands!",
+note:"📺 Trailer on TikTok and news on the Dom gamer oficial YouTube channel — links in the footer.",
+credits:"Credits: community character skins (NovaSkin, Skindex, NameMC and CurseForge packs, credited author by author inside the addon in CREDITOS-SKINS.txt) and original models. If your art is here and you want it removed, just ask.",
+fan:"Fan project, not affiliated with Mojang, Microsoft, Toei Animation or Eiichiro Oda. Minecraft is a trademark of Mojang/Microsoft; One Piece belongs to its creators."},
+es:{nav1:"Sistemas",nav2:"Fotos",nav3:"Servidor",nav4:"Cómo instalar",
+sub:"El addon de One Piece para Minecraft Bedrock: come una Fruta del Diablo, arma tu tripulación, navega 28 islas gigantes y vuélvete leyenda de los mares.",
+dl:"⬇ Descargar addon v3.21.126 (MediaFire)",play:"⚓ Jugar en el servidor gratis",soon:"Pronto también en CurseForge y MCPEDL",
+s2:"personajes",s3:"islas gigantes",s4:"transformaciones",s5:"golpes de estilo",s6:"capítulos de viaje",
+h2a:'Un mundo <span class="gold">entero</span> por explorar',leada:"Todo jugable en Survival, sin comandos de chat, en portugués, inglés y español según el idioma de tu juego.",
+c1:"Todas con golpes del anime, modelo 3D animado e hitbox de camino. Logia intangible sin Haki, formas Zoan, usuarios de fruta se hunden en el agua.",
+c2t:"201 personajes",c2:"Todos los usuarios de fruta del anime, películas y filler — de Luffy a Imu — con skin fiel, arma del anime y golpes propios.",
+c3t:"28 islas gigantes",c3:"Hachinosu, Elbaf, Zou, Wano, Whole Cake y más: aldea completa, edificio temático, puerto y NPCs que aparecen solos al explorar.",
+c4t:"Tripulación de verdad",c4:"Recluta piratas, dales fruta, espada, ropa y capa, elige su función en el barco. Pero cuidado: quien muere, muere para siempre y suelta todo.",
+c5t:"14 estilos de lucha",c5:"Rokushiki, Santoryu, Diable Jambe, Karate Hombre-Pez, capoeira y más — 68 golpes, maestro NPC y maestría que sube usándola.",
+c6t:"147 ropas + 40 capas",c6:"Conjuntos por arco, Marina con el kanji de Justicia en la espalda, capa ondeando en el torso y bono de conjunto completo.",
+c7t:"Rey de los Mares",c7:"El Señor de la Costa emerge del océano y ataca tu barco. Más cartel de recompensa, Poneglyphs, clima de la Grand Line y Haki completo.",
+c8t:"HUD a tu manera",c8:"4 temas, posición, tamaño y bloques activables: golpes con recarga, cartel, tripulación viva y GPS de la isla.",
+h2b:'Fotos <span class="gold">reales</span> del juego',leadb:"Capturas reales, jugando en el celular — sin renders de propaganda.",
+f1:"Gear 5, nivel 200 y HUD en acción",f2:"Explorando las islas",f3:"Ítems, espadas y Fruta del Diablo en la mano",f4:"Estadísticas, Haki y Berries",f5:"Gameplay en el celular",
+h2c:'⚓ Servidor <span class="gold">gratis</span> abierto',leadc:"Entra ahora y juega con todos — el servidor despierta cuando alguien entra.",port:"Puerto",copyip:"📋 Copiar IP",copyport:"📋 Copiar puerto",
+h2d:'Cómo <span class="gold">instalar</span>',leadd:"Descarga ahora desde MediaFire (versión 3.21.126) e instala así:",
+i1:"Descarga el archivo .mcaddon y tócalo — Minecraft lo importa solo.",
+i2:"Crea un mundo nuevo (o edita uno existente) y activa los paquetes de comportamiento y recursos del addon.",
+i3:"Activa los experimentos del mundo si el juego lo pide, entra y sigue el tutorial del Den Den Mushi.",
+i4:"¡Come tu primera fruta, recluta tu tripulación y zarpa a las islas!",
+note:"📺 Tráiler en TikTok y novedades en el canal Dom gamer oficial de YouTube — enlaces en el pie de página.",
+credits:"Créditos: skins de personajes de la comunidad (NovaSkin, Skindex, NameMC y packs de CurseForge, acreditadas autor por autor dentro del addon en CREDITOS-SKINS.txt) y modelos propios. Si tu arte está aquí y quieres que se retire, solo pide.",
+fan:"Proyecto de fan, sin afiliación con Mojang, Microsoft, Toei Animation ni Eiichiro Oda. Minecraft es marca de Mojang/Microsoft; One Piece pertenece a sus creadores."}
+};
+var PT={};
+document.querySelectorAll('[data-i18n]').forEach(function(el){PT[el.getAttribute('data-i18n')]=el.innerHTML});
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var lang=b.getAttribute('data-lang');
+    document.querySelectorAll('.lang button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+    var dict=lang==='pt'?PT:T[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n'); if(dict[k]) el.innerHTML=dict[k];
+    });
+  });
+});
+</script>
+</body>
+</html>
