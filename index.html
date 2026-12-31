@@ -53,7 +53,7 @@ h2 .gold{color:var(--gold)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;background:var(--gold);color:var(--ink);font-weight:900;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 .note{background:rgba(245,197,66,.13);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:16px;font-size:.94rem}
 footer{border-top:3px solid var(--gold);padding:28px 0 40px;font-size:.9rem;opacity:.95}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:999px;transition:.25s;z-index:20}
+.vid{display:flex;flex-direction:column;gap:8px}.vid .thumb{font-size:2.6rem;background:linear-gradient(135deg,#041a29,#0a3d5c);border-radius:10px;text-align:center;padding:26px 0}.vid a.btn{margin-top:auto;text-align:center;padding:11px 16px}details{background:var(--sea2);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{font-weight:800;cursor:pointer}details p{margin-top:8px;font-size:.95rem;opacity:.95}.changes li{margin:0 0 8px 20px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:999px;transition:.25s;z-index:20}
 .toast.show{transform:translateX(-50%)}
 @media(max-width:560px){.nav nav{display:none}.hero{padding:44px 0 36px}}
 </style>
@@ -63,7 +63,7 @@ footer{border-top:3px solid var(--gold);padding:28px 0 40px;font-size:.9rem;opac
 <div class="logo">🏴‍☠️ One Piece <span>Lendas do Mar</span></div>
 <nav>
 <a href="#sistemas" data-i18n="nav1">Sistemas</a><a href="#fotos" data-i18n="nav2">Fotos</a>
-<a href="#servidor" data-i18n="nav3">Servidor</a><a href="#instalar" data-i18n="nav4">Como instalar</a>
+<a href="#videos" data-i18n="nav5">Vídeos</a><a href="#servidor" data-i18n="nav3">Servidor</a><a href="#instalar" data-i18n="nav4">Como instalar</a><a href="#faq">FAQ</a>
 </nav>
 <div class="lang"><button data-lang="pt" class="on">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
 </div></header>
@@ -113,6 +113,16 @@ footer{border-top:3px solid var(--gold);padding:28px 0 40px;font-size:.9rem;opac
 <figure><img src="assets/print-5.jpg" alt="Gameplay no celular" loading="lazy"><figcaption data-i18n="f5">Gameplay no celular</figcaption></figure>
 </div></div></section>
 
+<section id="videos"><div class="wrap">
+<h2 data-i18n="h2v">🎬 Trailers e <span class="gold">vídeos</span></h2>
+<p class="lead" data-i18n="leadv">Assiste o addon em ação antes de baixar — trailer novo, vídeo do servidor e o canal com as novidades.</p>
+<div class="grid">
+<div class="card vid"><div class="thumb">🏴‍☠️</div><h3 data-i18n="v1t">Trailer oficial v3</h3><p data-i18n="v1">340 Akuma no Mi, 201 personagens e 28 ilhas gigantes — o trailer mais novo, com print real do jogo.</p><a class="btn" href="https://www.tiktok.com/@dominic.gomes.rib/video/7725524852378979591" target="_blank" rel="noopener" data-i18n="watch">▶ Assistir no TikTok</a></div>
+<div class="card vid"><div class="thumb">⚓</div><h3 data-i18n="v2t">Vídeo do servidor</h3><p data-i18n="v2">Dois bonecos brigando por uma fruta e o IP do servidor grátis pra entrar com a galera.</p><a class="btn" href="https://www.tiktok.com/@dominic.gomes.rib/video/7725483685947968788" target="_blank" rel="noopener" data-i18n="watch2">▶ Assistir no TikTok</a></div>
+<div class="card vid"><div class="thumb">🎥</div><h3 data-i18n="v3t">Trailer antigo</h3><p data-i18n="v3">O primeiro trailer do addon — olha o quanto ele cresceu desde então.</p><a class="btn alt" href="https://www.tiktok.com/@dominic.gomes.rib/video/7725132825246108935" target="_blank" rel="noopener" data-i18n="watch3">▶ Assistir no TikTok</a></div>
+<div class="card vid"><div class="thumb">📺</div><h3>YouTube: Dom gamer oficial</h3><p data-i18n="v4">O trailer no YouTube estreia dia 01/01/2027 às 10h. Se inscreve no canal pra não perder as novidades do addon.</p><a class="btn alt" href="https://www.youtube.com/@domgameroficial-c3z" target="_blank" rel="noopener" data-i18n="watch4">▶ Abrir o canal</a></div>
+</div></div></section>
+
 <section id="servidor"><div class="wrap">
 <div class="server">
 <h2 data-i18n="h2c">⚓ Servidor <span class="gold">grátis</span> aberto</h2>
@@ -130,10 +140,44 @@ footer{border-top:3px solid var(--gold);padding:28px 0 40px;font-size:.9rem;opac
 <div class="steps">
 <div class="step" data-i18n="i1">Baixa o arquivo .mcaddon e toca nele — o Minecraft importa sozinho.</div>
 <div class="step" data-i18n="i2">Cria um mundo novo (ou edita um existente) e ativa o pacote de comportamento e o de recursos do addon.</div>
-<div class="step" data-i18n="i3">Liga as experiências do mundo se o jogo pedir, entra e segue o tutorial do Den Den Mushi.</div>
+<div class="step" data-i18n="i3">Usa Minecraft Bedrock 1.21.131 ou mais novo, entra no mundo e segue o tutorial do Den Den Mushi.</div>
 <div class="step" data-i18n="i4">Come tua primeira fruta, recruta tua tripulação e zarpa pras ilhas!</div>
 </div>
-<div class="note" data-i18n="note">📺 Trailer no TikTok e novidades no canal Dom gamer oficial no YouTube — links no rodapé.</div>
+<div class="note" data-i18n="note">📺 Trailers e vídeos na seção de vídeos aqui do site; trailer no YouTube estreia 01/01/2027 às 10h.</div>
+</div></section>
+
+<section id="novidades"><div class="wrap">
+<h2 data-i18n="h2n">🆕 Versão atual: <span class="gold">3.21.126</span></h2>
+<p class="lead" data-i18n="leadn">O que entrou nas atualizações mais recentes:</p>
+<ul class="changes">
+<li data-i18n="n1"><b>Capas no tronco:</b> 40 capas nas costas, junto com roupa completa e escudo na mão.</li>
+<li data-i18n="n2"><b>14 estilos de luta:</b> 68 golpes com mestre NPC e maestria — Rokushiki, Santoryu, Diable Jambe e mais.</li>
+<li data-i18n="n3"><b>147 roupas:</b> 48 conjuntos do anime com bônus de conjunto completo.</li>
+<li data-i18n="n4"><b>HUD personalizável:</b> temas, posição, tamanho e blocos ligáveis.</li>
+<li data-i18n="n5"><b>Correções:</b> mob batendo em Logia sem Haki não reseta mais a tela nem solta partícula demais; fruta da tripulação não troca mais depois de comida.</li>
+</ul>
+<div class="note" data-i18n="note2">🔄 Toda versão nova atualiza aqui no site, no servidor e no MediaFire ao mesmo tempo.</div>
+</div></section>
+
+<section id="comecar"><div class="wrap">
+<h2 data-i18n="h2p">🧭 Primeiros <span class="gold">passos</span></h2>
+<p class="lead" data-i18n="leadp">Entrou no mundo? Faz assim:</p>
+<div class="steps">
+<div class="step" data-i18n="p1">Abre o Den Den Mushi e segue o tutorial — ele te dá os primeiros Berries e objetivos.</div>
+<div class="step" data-i18n="p2">Escolhe tua raça e facção: pirata, Marinha ou revolucionário.</div>
+<div class="step" data-i18n="p3">Navega até a primeira ilha seguindo o GPS e abre teu primeiro baú de fruta.</div>
+<div class="step" data-i18n="p4">Come a fruta (segura por uns 3 segundos), equipa os golpes e testa num mob fraco.</div>
+<div class="step" data-i18n="p5">Recruta teu primeiro pirata pra tripulação e zarpa: as 28 ilhas surgem sozinhas ao explorar.</div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2>❓ FAQ</h2>
+<details><summary data-i18n="q1">Funciona no celular e no PC?</summary><p data-i18n="a1">Funciona no Minecraft Bedrock 1.21.131 ou mais novo — celular, PC (versão Bedrock), console e servidor Bedrock. Não é pra Java Edition.</p></details>
+<details><summary data-i18n="q2">O servidor é grátis mesmo? Por que demora pra entrar?</summary><p data-i18n="a2">É grátis e aberto pra todo mundo. Ele dorme quando fica vazio e acorda quando alguém entra, então a primeira entrada pode demorar um pouquinho — tenta de novo que ele acorda.</p></details>
+<details><summary data-i18n="q3">Precisa ativar alguma coisa no mundo?</summary><p data-i18n="a3">Ativa os dois pacotes do addon no mundo: o de comportamento e o de recursos. Usa Bedrock 1.21.131+ e segue o que a tua versão do jogo mostrar na tela.</p></details>
+<details><summary data-i18n="q4">Dá pra jogar no Survival ou é só criativo?</summary><p data-i18n="a4">É feito pro Survival: tudo se consegue jogando — fruta em baú, ilha e drop; roupa e capa na loja; estilo com mestre ou livro. Só os ovos de spawn são do criativo.</p></details>
+<details><summary data-i18n="q5">Meu tripulante morreu. Ele volta?</summary><p data-i18n="a5">Não volta: morte de tripulação é permanente. Ele dropa a fruta, a espada, a roupa e a capa onde morreu — corre pra pegar de volta.</p></details>
+<details><summary data-i18n="q6">É oficial da Mojang ou da Toei?</summary><p data-i18n="a6">Não. É um projeto de fã, sem afiliação com Mojang, Microsoft, Toei Animation ou Eiichiro Oda.</p></details>
 </div></section>
 
 <footer><div class="wrap">
@@ -169,9 +213,34 @@ h2c:'⚓ Free <span class="gold">server</span> open',leadc:"Join now and play wi
 h2d:'How to <span class="gold">install</span>',leadd:"Download now from MediaFire (version 3.21.126) and install like this:",
 i1:"Download the .mcaddon file and tap it — Minecraft imports it automatically.",
 i2:"Create a new world (or edit an existing one) and enable the addon's behavior and resource packs.",
-i3:"Turn on world experiments if the game asks, join and follow the Den Den Mushi tutorial.",
+i3:"Use Minecraft Bedrock 1.21.131 or newer, join the world and follow the Den Den Mushi tutorial.",
 i4:"Eat your first fruit, recruit your crew and set sail for the islands!",
-note:"📺 Trailer on TikTok and news on the Dom gamer oficial YouTube channel — links in the footer.",
+note:"📺 Trailers and videos in the videos section of this site; YouTube trailer premieres 01/01/2027 at 10am.",
+nav5:"Videos",
+h2v:'🎬 Trailers and <span class="gold">videos</span>',leadv:"Watch the addon in action before downloading — new trailer, server video and the channel with the news.",
+v1t:"Official trailer v3",v1:"340 Devil Fruits, 201 characters and 28 giant islands — the newest trailer, with real in-game screenshots.",watch:"▶ Watch on TikTok",
+v2t:"Server video",v2:"Two puppets fighting over a fruit and the free server IP to join with everyone.",watch2:"▶ Watch on TikTok",
+v3t:"Old trailer",v3:"The addon's first trailer — look how much it has grown since then.",watch3:"▶ Watch on TikTok",
+v4:"The YouTube trailer premieres on 01/01/2027 at 10am. Subscribe to the channel so you don't miss addon news.",watch4:"▶ Open the channel",
+h2n:'🆕 Current version: <span class="gold">3.21.126</span>',leadn:"What arrived in the latest updates:",
+n1:"<b>Capes on the torso:</b> 40 capes on your back, together with a full outfit and shield in hand.",
+n2:"<b>14 fighting styles:</b> 68 moves with NPC masters and mastery — Rokushiki, Santoryu, Diable Jambe and more.",
+n3:"<b>147 outfits:</b> 48 anime sets with full-set bonuses.",
+n4:"<b>Customizable HUD:</b> themes, position, size and toggleable blocks.",
+n5:"<b>Fixes:</b> mobs hitting a Logia without Haki no longer reset your screen or flood particles; crew fruit can no longer be swapped once eaten.",
+note2:"🔄 Every new version updates here on the site, on the server and on MediaFire at the same time.",
+h2p:'🧭 First <span class="gold">steps</span>',leadp:"Joined the world? Do this:",
+p1:"Open the Den Den Mushi and follow the tutorial — it gives you your first Berries and objectives.",
+p2:"Pick your race and faction: pirate, Marine or revolutionary.",
+p3:"Sail to the first island following the GPS and open your first fruit chest.",
+p4:"Eat the fruit (hold for about 3 seconds), equip the moves and test them on a weak mob.",
+p5:"Recruit your first pirate for the crew and set sail: the 28 islands appear on their own as you explore.",
+q1:"Does it work on phone and PC?",a1:"It works on Minecraft Bedrock 1.21.131 or newer — phone, PC (Bedrock version), console and Bedrock server. Not for Java Edition.",
+q2:"Is the server really free? Why does joining take a while?",a2:"It's free and open to everyone. It sleeps when empty and wakes when someone joins, so the first join may take a little while — try again and it wakes up.",
+q3:"Do I need to enable anything in the world?",a3:"Enable both addon packs in the world: behavior and resources. Use Bedrock 1.21.131+ and follow what your game version shows on screen.",
+q4:"Can I play in Survival or is it creative only?",a4:"It's made for Survival: everything is earned by playing — fruit in chests, islands and drops; clothes and capes in the shop; styles from masters or books. Only spawn eggs are creative-only.",
+q5:"My crew member died. Does he come back?",a5:"He doesn't: crew death is permanent. He drops his fruit, sword, clothes and cape where he died — run to pick them back up.",
+q6:"Is it official from Mojang or Toei?",a6:"No. It's a fan project, not affiliated with Mojang, Microsoft, Toei Animation or Eiichiro Oda.",
 credits:"Credits: community character skins (NovaSkin, Skindex, NameMC and CurseForge packs, credited author by author inside the addon in CREDITOS-SKINS.txt) and original models. If your art is here and you want it removed, just ask.",
 fan:"Fan project, not affiliated with Mojang, Microsoft, Toei Animation or Eiichiro Oda. Minecraft is a trademark of Mojang/Microsoft; One Piece belongs to its creators."},
 es:{nav1:"Sistemas",nav2:"Fotos",nav3:"Servidor",nav4:"Cómo instalar",
@@ -193,9 +262,34 @@ h2c:'⚓ Servidor <span class="gold">gratis</span> abierto',leadc:"Entra ahora y
 h2d:'Cómo <span class="gold">instalar</span>',leadd:"Descarga ahora desde MediaFire (versión 3.21.126) e instala así:",
 i1:"Descarga el archivo .mcaddon y tócalo — Minecraft lo importa solo.",
 i2:"Crea un mundo nuevo (o edita uno existente) y activa los paquetes de comportamiento y recursos del addon.",
-i3:"Activa los experimentos del mundo si el juego lo pide, entra y sigue el tutorial del Den Den Mushi.",
+i3:"Usa Minecraft Bedrock 1.21.131 o más nuevo, entra al mundo y sigue el tutorial del Den Den Mushi.",
 i4:"¡Come tu primera fruta, recluta tu tripulación y zarpa a las islas!",
-note:"📺 Tráiler en TikTok y novedades en el canal Dom gamer oficial de YouTube — enlaces en el pie de página.",
+note:"📺 Tráilers y videos en la sección de videos de este sitio; el tráiler de YouTube se estrena el 01/01/2027 a las 10h.",
+nav5:"Videos",
+h2v:'🎬 Tráilers y <span class="gold">videos</span>',leadv:"Mira el addon en acción antes de descargar: tráiler nuevo, video del servidor y el canal con las novedades.",
+v1t:"Tráiler oficial v3",v1:"340 Frutas del Diablo, 201 personajes y 28 islas gigantes: el tráiler más nuevo, con capturas reales del juego.",watch:"▶ Ver en TikTok",
+v2t:"Video del servidor",v2:"Dos muñecos peleando por una fruta y la IP del servidor gratis para entrar con todos.",watch2:"▶ Ver en TikTok",
+v3t:"Tráiler antiguo",v3:"El primer tráiler del addon: mira cuánto ha crecido desde entonces.",watch3:"▶ Ver en TikTok",
+v4:"El tráiler en YouTube se estrena el 01/01/2027 a las 10h. Suscríbete al canal para no perderte las novedades del addon.",watch4:"▶ Abrir el canal",
+h2n:'🆕 Versión actual: <span class="gold">3.21.126</span>',leadn:"Lo que llegó en las últimas actualizaciones:",
+n1:"<b>Capas en el torso:</b> 40 capas en la espalda, junto con ropa completa y escudo en la mano.",
+n2:"<b>14 estilos de lucha:</b> 68 golpes con maestro NPC y maestría: Rokushiki, Santoryu, Diable Jambe y más.",
+n3:"<b>147 ropas:</b> 48 conjuntos del anime con bono de conjunto completo.",
+n4:"<b>HUD personalizable:</b> temas, posición, tamaño y bloques activables.",
+n5:"<b>Correcciones:</b> los mobs que golpean a un Logia sin Haki ya no reinician tu pantalla ni sueltan partículas de más; la fruta de la tripulación ya no se puede cambiar después de comerla.",
+note2:"🔄 Cada versión nueva se actualiza aquí en el sitio, en el servidor y en MediaFire al mismo tiempo.",
+h2p:'🧭 Primeros <span class="gold">pasos</span>',leadp:"¿Entraste al mundo? Haz esto:",
+p1:"Abre el Den Den Mushi y sigue el tutorial: te da tus primeros Berries y objetivos.",
+p2:"Elige tu raza y facción: pirata, Marina o revolucionario.",
+p3:"Navega a la primera isla siguiendo el GPS y abre tu primer cofre de fruta.",
+p4:"Come la fruta (mantén unos 3 segundos), equipa los golpes y pruébalos en un mob débil.",
+p5:"Recluta a tu primer pirata para la tripulación y zarpa: las 28 islas aparecen solas al explorar.",
+q1:"¿Funciona en celular y PC?",a1:"Funciona en Minecraft Bedrock 1.21.131 o más nuevo: celular, PC (versión Bedrock), consola y servidor Bedrock. No es para Java Edition.",
+q2:"¿El servidor es gratis de verdad? ¿Por qué tarda en entrar?",a2:"Es gratis y abierto para todos. Duerme cuando está vacío y despierta cuando alguien entra, así que la primera entrada puede tardar un poco: inténtalo de nuevo y despierta.",
+q3:"¿Hay que activar algo en el mundo?",a3:"Activa los dos paquetes del addon en el mundo: comportamiento y recursos. Usa Bedrock 1.21.131+ y sigue lo que tu versión del juego muestre en pantalla.",
+q4:"¿Se puede jugar en Survival o solo creativo?",a4:"Está hecho para Survival: todo se consigue jugando: fruta en cofre, isla y drop; ropa y capa en la tienda; estilo con maestro o libro. Solo los huevos de spawn son del creativo.",
+q5:"Mi tripulante murió. ¿Vuelve?",a5:"No vuelve: la muerte de la tripulación es permanente. Suelta la fruta, la espada, la ropa y la capa donde murió: corre a recogerlas.",
+q6:"¿Es oficial de Mojang o Toei?",a6:"No. Es un proyecto de fan, sin afiliación con Mojang, Microsoft, Toei Animation ni Eiichiro Oda.",
 credits:"Créditos: skins de personajes de la comunidad (NovaSkin, Skindex, NameMC y packs de CurseForge, acreditadas autor por autor dentro del addon en CREDITOS-SKINS.txt) y modelos propios. Si tu arte está aquí y quieres que se retire, solo pide.",
 fan:"Proyecto de fan, sin afiliación con Mojang, Microsoft, Toei Animation ni Eiichiro Oda. Minecraft es marca de Mojang/Microsoft; One Piece pertenece a sus creadores."}
 };
